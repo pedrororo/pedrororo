@@ -36,10 +36,11 @@ job postings (tech and non-tech; remote, hybrid and on-site; Europe, US, LATAM
 and Brazil), tracks each posting over time, and publishes a free, searchable
 site.
 
-- **Scale:** about **690,000 open jobs** per daily run from **16,000+
-  companies** in 100+ countries: about **9,800 company career boards on 25+ ATS
-  platforms** (Workday, Greenhouse, Ashby, Lever, SmartRecruiters, Teamtailor
-  and others), job boards, and Brazilian portals such as Gupy.
+- **Scale (Dec 2026):** about **1 million open jobs** per daily run from
+  **30,000+ companies** in 100+ countries, read from **11,000+ career boards
+  and feeds** across 50+ sources: 25+ ATS platforms (Workday, Greenhouse,
+  Ashby, Lever, SmartRecruiters, Teamtailor and others), job boards, public
+  APIs and Brazilian portals such as Gupy.
 - **Lakehouse:** bronze Parquet, then a dbt project that builds silver and gold
   from the same models on DuckDB *or* Databricks (Unity Catalog, Auto Loader,
   Asset Bundles), with data tests.
@@ -60,13 +61,13 @@ site.
 - **Discovery:** tools that probe career pages for embedded ATS boards and add
   only verified ones, in screened batches: about 5,000 boards added in two
   weeks, including VC-backed startups (Y Combinator, Getro and Consider boards).
-- **Tested:** 400+ automated tests on every push.
+- **Tested:** 500+ automated tests on every push.
 
 Python · SQL · dbt · DuckDB · Databricks · Delta Lake · Parquet · Airflow · GitHub Actions · Oracle Cloud
 
 ### LLM tooling on the same data
 
-**Repo → [job-market-lab](https://github.com/pedrororo/job-market-lab)**: MCP server, agent harness, evals and the salary pilot, runnable on the public site data
+MCP server, agent harness, evals and the salary pilot, run on the public site data. The code is private for now; I'm happy to walk through it.
 
 - **MCP server** that exposes the job data to LLM agents through 5 tools, plus a
   small harness that runs the same agent on local (Ollama) and hosted models.
@@ -79,7 +80,7 @@ Python · SQL · dbt · DuckDB · Databricks · Delta Lake · Parquet · Airflow
 
 - **Agent evals:** 12 questions with independently computed answers; a local 7B model
   (`qwen2.5:7b`, CPU) went from 9/12 to 11/12 on the same snapshot while I iterated on
-  the tool descriptions ([results](https://github.com/pedrororo/job-market-lab/tree/master/evals/agent)).
+  the tool descriptions.
 
 ---
 
@@ -87,6 +88,7 @@ Python · SQL · dbt · DuckDB · Databricks · Delta Lake · Parquet · Airflow
 
 | Project | What it is |
 |---|---|
+| **[de-incident-lab](https://github.com/pedrororo/de-incident-lab)** | A laptop-sized lab that injects 19 realistic production incidents into a Kafka → Spark Structured Streaming → Airflow → Glue/EMR-style pipeline over job-posting data. Each one is an exercise: reproduce it, diagnose it with the real tooling, fix it, and add the guardrail test that would have caught it. Covers duplicate delivery, consumer lag, poison pills, backfills, Spark skew, SCD2 gaps and more. 96 Docker-free tests; an optional Terraform appendix targets AWS Glue + EMR Serverless. |
 | **[Per-client Dashboard Portal](https://github.com/pedrororo/portal-dashboards)** | A portal where each client sees only the dashboards an admin grants them. Isolation between clients is enforced by the database itself, not only by the code. Signed Metabase embeds with the client filter locked in the token, login rate limiting, 19 automated tests and an HTTP access matrix; Docker Compose, CI on every push. |
 
 I also practice the unglamorous part: deliberately breaking my own projects
@@ -116,9 +118,9 @@ happened and how I fixed it.
   <tr>
     <td><b>Artemis Smart Data</b><br><i>Data Engineer</i><br><sub>Aug 2024 – Sep 2026</sub></td>
     <td>
-      • Designed and maintained 20+ scheduled production ELT pipelines (PySpark, Databricks, Delta Lake, AWS S3) at about 99.5% SLA across client environments<br>
-      • Cut pipeline failures by an estimated 50% with schema, completeness, deduplication and reconciliation checks<br>
-      • Modeled financial and operational data in Bronze/Silver/Gold layers; configuration-driven pipelines for new clients and sources
+      • Designed and maintained 20+ scheduled production ELT pipelines (Python, PySpark, SQL, Databricks, Delta Lake, AWS S3) that kept data current daily across multiple client environments<br>
+      • Added schema, completeness, deduplication and business-rule checks, plus a latest-delivery rule after repeated client file deliveries corrupted reports, rolled out from one client to all<br>
+      • Modeled financial and operational data into Bronze/Silver/Gold Delta tables in Unity Catalog; consolidated per-site extractors into one configuration-driven job after parallel pipelines ran out of memory for a large client
     </td>
   </tr>
   <tr>
@@ -135,7 +137,7 @@ happened and how I fixed it.
     </td>
   </tr>
   <tr>
-    <td><b>UFJF / PGMC</b><br><i>Postdoctoral Researcher</i><br><sub>2019 – 2021</sub></td>
+    <td><b>UFJF / PGMC</b><br><i>Postdoctoral Researcher</i><br><sub>2019 – 2020</sub></td>
     <td>
       • Computational models of cardiac electrophysiology in Python and C++; published in <i>Phil. Trans. R. Soc. A</i>
     </td>
