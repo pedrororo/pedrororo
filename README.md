@@ -36,7 +36,7 @@ job postings (tech and non-tech; remote, hybrid and on-site; Europe, US, LATAM
 and Brazil), tracks each posting over time, and publishes a free, searchable
 site.
 
-- **Scale (Dec 2026):** about **1 million open jobs** per daily run from
+- **Scale (Dec 2026):** **1.3M+ open jobs** per daily run from
   **30,000+ companies** in 100+ countries, read from **11,000+ career boards
   and feeds** across 50+ sources: 25+ ATS platforms (Workday, Greenhouse,
   Ashby, Lever, SmartRecruiters, Teamtailor and others), job boards, public
