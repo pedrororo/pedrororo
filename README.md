@@ -32,8 +32,8 @@ failed and how I fixed it, and the real dbt models running on fake data.
 Brazilian job portals.
 
 - **Lakehouse:** bronze Parquet, then a dbt project (silver and gold, with data tests and unit tests)
-  that runs every day on DuckDB. The same layers also run on Databricks Free Edition as an optional
-  job: Delta tables in Unity Catalog, Auto Loader, an incremental SCD2 `MERGE`, an Asset Bundle.
+  that runs every day on DuckDB. An optional Databricks Free Edition job runs a SQL copy of the
+  models: Delta tables in Unity Catalog, Auto Loader, an incremental SCD2 `MERGE`, an Asset Bundle.
 - **History:** an SCD Type 2 model keeps first seen, updates and closed dates for every posting,
   so new, closed and reposted jobs are reliable from day to day. Kaplan-Meier estimates how long
   postings stay open.
