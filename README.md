@@ -8,7 +8,7 @@
 <p align="center">
   <a href="https://pedrororo.github.io/">Portfolio</a> •
   <a href="https://www.linkedin.com/in/pedro-andre-arroyo-silva/">LinkedIn</a> •
-  <a href="https://pedrororo.github.io/remote-jobs-index/">Jobs Index (live)</a> •
+  <a href="https://pedrororo.github.io/remote-jobs-index/">JobsIndex (live)</a> •
   <a href="https://github.com/pedrororo/jobs-index-showcase">Case study</a>
 </p>
 
@@ -20,13 +20,13 @@ can use. At Artemis Smart Data I designed and maintained 20+ scheduled productio
 Databricks, Delta Lake and AWS for multiple clients. Before data engineering I did a PhD and a
 postdoc in computational modeling, simulating heart tissue with large numerical models.
 
-## Jobs Index: a job-market data platform I designed and run alone
+## JobsIndex: a job-market data platform I designed and run alone
 
 **[Live site](https://pedrororo.github.io/remote-jobs-index/)**, rebuilt every day ·
 **[Case study](https://github.com/pedrororo/jobs-index-showcase)**: architecture, trade-offs, what
 failed and how I fixed it, and the real dbt models running on fake data.
 
-**1.5M+ live job postings** (1.1M+ of them posted in the last 90 days) from **34K+ companies** in
+**1.5M+ live job postings** (1.1M+ of them posted in the last 90 days) from **30K+ companies** in
 100+ countries (Dec 2026), collected every day from 50+ sources: 30+ applicant tracking systems
 (Workday, Greenhouse, Ashby, Lever, SmartRecruiters and others), job boards, public APIs and
 Brazilian job portals.
